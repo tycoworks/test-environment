@@ -1,6 +1,6 @@
 # test-environment
 
-The systems a bank's front office already runs, on Kubernetes, to build and test apps against.
+A bank's front office on Kubernetes, for building and testing apps against.
 
 - [Postgres](https://www.postgresql.org/) holds the trades.
 - [Materialize](https://materialize.com/) computes positions, P&L, and limits.
@@ -9,7 +9,7 @@ The systems a bank's front office already runs, on Kubernetes, to build and test
 
 ## Running it
 
-It runs on a local [Kind](https://kind.sigs.k8s.io/) cluster, made with [ctlptl](https://github.com/tilt-dev/ctlptl), with [Tilt](https://tilt.dev/) installing the charts and rebuilding images as files change. You need Docker, kind, ctlptl, kubectl, helm, and tilt. Then:
+It runs on a local [Kind](https://kind.sigs.k8s.io/) cluster. [ctlptl](https://github.com/tilt-dev/ctlptl) makes the cluster. [Tilt](https://tilt.dev/) installs the charts and rebuilds the images when their files change. You need Docker, kind, ctlptl, kubectl, helm, and tilt. Then:
 
 ```
 ctlptl apply -f cluster.yaml
@@ -17,6 +17,17 @@ tilt up
 ```
 
 Tilt's page is at http://localhost:10350. To remove it all, `ctlptl delete -f cluster.yaml`.
+
+## Using it from an app
+
+Each release publishes the two charts and the environment chart's two images to GHCR. To run a release beside an app, install the platform chart, then the environment chart in the app's namespace:
+
+```
+helm install platform oci://ghcr.io/tycoworks/test-environment/charts/platform --version 0.1.0 \
+  --namespace platform --create-namespace --wait
+helm install environment oci://ghcr.io/tycoworks/test-environment/charts/environment --version 0.1.0 \
+  --namespace my-app --create-namespace
+```
 
 ## Tested with
 

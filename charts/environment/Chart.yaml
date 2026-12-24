@@ -2,5 +2,5 @@
 # add
 apiVersion: v2
 name: environment
-version: 0.1.0
-appVersion: "0.1.0"   # the schema and simulator images' tag
+version: 0.1.0   # set from the tag when it's released
+appVersion: "0.1.0"   # the schema and simulator images' tag, set from the tag too
