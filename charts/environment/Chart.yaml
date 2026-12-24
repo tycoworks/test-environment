@@ -1,0 +1,6 @@
+# The systems a bank's front office runs, with what's in them, as kinds the platform chart's operators
+# add
+apiVersion: v2
+name: environment
+version: 0.1.0
+appVersion: "0.1.0"   # the schema and simulator images' tag
