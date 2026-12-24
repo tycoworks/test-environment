@@ -1,0 +1,2 @@
+# Each chart's dependencies, which helm dependency build downloads from Chart.lock
+charts/*/charts/

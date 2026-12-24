@@ -1,0 +1,12 @@
+# The operators that run the environment's Postgres and Restate. They add the kinds the environment
+# chart uses, so they're a chart of their own, installed first.
+apiVersion: v2
+name: platform
+version: 0.1.0
+dependencies:
+  - name: cloudnative-pg
+    version: 0.30.0   # CloudNativePG 1.31.0
+    repository: https://cloudnative-pg.github.io/charts
+  - name: restate-operator-helm
+    version: 3.4.1
+    repository: oci://ghcr.io/restatedev
