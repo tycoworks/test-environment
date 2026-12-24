@@ -1,0 +1,18 @@
+# The local Kubernetes cluster, with a registry beside it for images built locally. To make it, and to
+# remove it all:
+#
+#   ctlptl apply -f cluster.yaml
+#   ctlptl delete -f cluster.yaml
+apiVersion: ctlptl.dev/v1alpha1
+kind: Registry
+name: ctlptl-registry
+port: 5005
+---
+apiVersion: ctlptl.dev/v1alpha1
+kind: Cluster
+product: kind
+kubernetesVersion: v1.37
+name: kind-test-environment
+registry: ctlptl-registry
+kindV1Alpha4Cluster:
+  name: test-environment
