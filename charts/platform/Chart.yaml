@@ -1,5 +1,5 @@
-# The operators that run the environment's Postgres and Restate. They add the kinds the environment
-# chart uses, so they're a chart of their own, installed first.
+# The operators that run the environment's Postgres and Restate, and copy its Secrets to apps. They add
+# the kinds the environment chart uses, so they're a chart of their own, installed first.
 apiVersion: v2
 name: platform
 version: 0.1.0   # set from the tag when it's released
@@ -10,3 +10,6 @@ dependencies:
   - name: restate-operator-helm
     version: 3.4.1
     repository: oci://ghcr.io/restatedev
+  - name: external-secrets
+    version: 3.0.0
+    repository: https://charts.external-secrets.io

@@ -5,5 +5,8 @@ dependencies:
 - name: restate-operator-helm
   repository: oci://ghcr.io/restatedev
   version: 3.4.1
-digest: sha256:66ba149bcdf0a04e3fa7dbac3bd88daad9dd9355c8157781edbed1bd3687c70e
-generated: "2026-12-23T21:27:15.597228-05:00"
+- name: external-secrets
+  repository: https://charts.external-secrets.io
+  version: 3.0.0
+digest: sha256:d50d5ece10e34b54316611f9fc74ff302e64ff7f3987edb0b5d1e949c5f7224b
+generated: "2026-12-23T21:47:58.153103-05:00"
