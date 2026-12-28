@@ -8,5 +8,8 @@ dependencies:
 - name: external-secrets
   repository: https://charts.external-secrets.io
   version: 3.0.0
-digest: sha256:d50d5ece10e34b54316611f9fc74ff302e64ff7f3987edb0b5d1e949c5f7224b
-generated: "2026-12-23T21:47:58.153103-05:00"
+- name: prometheus
+  repository: oci://ghcr.io/prometheus-community/charts
+  version: 31.3.1
+digest: sha256:97b7b926e13f04f003f5327c83a2108ba8a8099831a153302677a496589492b1
+generated: "2026-12-28T15:46:04.383324-05:00"

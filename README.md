@@ -6,6 +6,7 @@ A bank's front office on Kubernetes, for building and testing apps against.
 - [Materialize](https://materialize.com/) computes positions, P&L, and limits.
 - [Restate](https://restate.dev/) runs apps' durable workflows.
 - A simulator writes prices to Postgres.
+- [Prometheus](https://prometheus.io/) collects apps' metrics.
 
 ## Running it
 
@@ -31,3 +32,4 @@ Each release publishes the charts to GHCR. An app copies its Postgres login into
 - CloudNativePG 1.31.0
 - Restate operator 3.4.1
 - External Secrets Operator v3.0.0
+- Prometheus 3.17.0
